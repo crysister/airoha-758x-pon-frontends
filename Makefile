@@ -5,7 +5,7 @@ include $(TOPDIR)/rules.mk
 include $(INCLUDE_DIR)/kernel.mk
 
 PKG_NAME:=airoha-pon-frontends
-PKG_RELEASE:=13
+PKG_RELEASE:=14
 PKG_LICENSE:=GPL-2.0-only
 
 include $(INCLUDE_DIR)/package.mk
@@ -13,7 +13,7 @@ include $(INCLUDE_DIR)/package.mk
 define KernelPackage/airoha-pon-frontend
   SUBMENU:=Network Devices
   TITLE:=Airoha PON frontend core
-  DEPENDS:=@(TARGET_airoha_an7581||TARGET_airoha_an7583)
+  DEPENDS:=@(TARGET_airoha_an7581||TARGET_airoha_an7583||TARGET_airoha_an7552)
   FILES:=$(PKG_BUILD_DIR)/airoha-pon-frontend-core.ko
   AUTOLOAD:=$(call AutoProbe,airoha-pon-frontend-core)
 endef
@@ -24,28 +24,21 @@ endef
 
 define KernelPackage/airoha-en7572
   SUBMENU:=Network Devices
-  TITLE:=Airoha EN7572 PON frontend
-  DEPENDS:=@(TARGET_airoha_an7581||TARGET_airoha_an7583) +kmod-airoha-pon-frontend
+  TITLE:=Airoha EN7572 PON frontend (pure host CSR, zero firmware)
+  DEPENDS:=@(TARGET_airoha_an7581||TARGET_airoha_an7583||TARGET_airoha_an7552) +kmod-airoha-pon-frontend
   FILES:=$(PKG_BUILD_DIR)/airoha-en7572.ko
   AUTOLOAD:=$(call AutoProbe,airoha-en7572)
 endef
 
 define KernelPackage/airoha-en7572/description
-  Driver and firmware for Airoha EN7572 optical frontends.
-endef
-
-define KernelPackage/airoha-en7572/install
-	$(INSTALL_DIR) $(1)/lib/firmware/airoha/en7572
-	$(INSTALL_DATA) $(CURDIR)/firmware/A60993.elf.pm \
-		$(1)/lib/firmware/airoha/en7572/A60993.elf.pm
-	$(INSTALL_DATA) $(CURDIR)/firmware/A60993.elf.dm \
-		$(1)/lib/firmware/airoha/en7572/A60993.elf.dm
+  Clean-room zero-firmware host-driven driver for Airoha EN7572 optical
+  frontends (MD32 MCU disabled; direct I2C 0x51 DCL/APD/LOS/ADC control).
 endef
 
 define KernelPackage/airoha-paged-bosa
   SUBMENU:=Network Devices
   TITLE:=GN28L95 and UX3363 PON frontends
-  DEPENDS:=@TARGET_airoha_an7581 +kmod-airoha-pon-frontend
+  DEPENDS:=@(TARGET_airoha_an7581||TARGET_airoha_an7583||TARGET_airoha_an7552) +kmod-airoha-pon-frontend
   FILES:=$(PKG_BUILD_DIR)/airoha-paged-bosa.ko
   AUTOLOAD:=$(call AutoProbe,airoha-paged-bosa)
 endef
