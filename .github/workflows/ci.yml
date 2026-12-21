@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: GPL-2.0-only
+name: Zero-Binary & C11 Clean-Room CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enforce Zero Binary Assets & Zero Closed-Firmware Symbols
+        run: |
+          BAD=$(find . -path ./.git -prune -o -type f \( -name "*.bin" -o -name "*.elf" -o -name "*.fw" -o -name "*.pm" -o -name "*.dm" -o -name "*.o" -o -name "*.ko" \) -print)
+          if [ -n "$BAD" ]; then
+            echo "Binary asset found: $BAD" >&2
+            exit 1
+          fi
+          if grep -rn -E "request_firmware|<linux/firmware\.h>|MD32_PM|MD32_DM" src/ Makefile; then
+            echo "Forbidden firmware/vendor symbol detected!" >&2
+            exit 1
+          fi
+
+      - name: Verify SPDX Headers
+        run: |
+          for f in $(find src -type f \( -name "*.c" -o -name "*.h" \)); do
+            head -n 5 "$f" | grep -q "SPDX-License-Identifier:" || { echo "Missing SPDX: $f" >&2; exit 1; }
+          done
