@@ -52,11 +52,37 @@
 #define   EN7572_BEN_MODE_MASK		GENMASK(3, 2)
 #define   EN7572_BEN_MODE_NORMAL	FIELD_PREP(EN7572_BEN_MODE_MASK, 0)
 #define   EN7572_BEN_MODE_OFF		FIELD_PREP(EN7572_BEN_MODE_MASK, 2)
+#define   EN7572_TX_MODE_BIT6		BIT(6)
 #define   EN7572_TX_CROSSING_MASK	GENMASK(18, 12)
 
 #define EN7572_TX_DRV_CTRL		0x0104
 #define   EN7572_TR_BOOST_MASK		GENMASK(7, 4)
+#define   EN7572_TX_DRV_TRIM_MASK	GENMASK(17, 12)
 #define   EN7572_TXOUTP_R_MASK		GENMASK(29, 24)
+
+#define EN7572_TX_LOAD_CTRL		0x0108
+#define   EN7572_TX_LOAD_MASK		GENMASK(9, 4)
+
+#define EN7572_LA_CTRL_0		0x0110
+#define   EN7572_LA_EN_BIT		BIT(1)
+#define   EN7572_LA_CAL_MODE_MASK	GENMASK(4, 1)
+#define   EN7572_LA_PE_BYPASS_BIT	BIT(6)
+#define   EN7572_LA_MUTE_BIT		BIT(7)
+#define   EN7572_LA_BIAS_MASK		GENMASK(14, 10)
+#define   EN7572_LA_GAIN_SEL_MASK	GENMASK(25, 24)
+
+#define EN7572_LA_DRV_CTRL		0x0114
+#define   EN7572_LA_DRV_EN_BIT		BIT(1)
+#define   EN7572_LA_PE_HIGH_BIT		BIT(3)
+#define   EN7572_LA_PE_SWING_MASK	GENMASK(13, 8)
+#define   EN7572_LA_PE_BOOST_MASK	GENMASK(20, 16)
+#define   EN7572_LA_PE_TAIL_MASK	GENMASK(29, 24)
+
+#define EN7572_LA_IMP_SWEEP		0x0118
+#define   EN7572_LA_IMP_CODE_MASK	GENMASK(5, 2)
+
+#define EN7572_LA_BW_CTRL		0x011c
+#define   EN7572_LA_BW_MASK		GENMASK(3, 0)
 
 #define EN7572_APC_ANA_VMON_SEL		0x0124
 #define   EN7572_RG_APC_DAC_MASK	GENMASK(15, 8)
@@ -65,23 +91,63 @@
 #define   EN7572_ERC_CDAC_MASK		GENMASK(15, 8)
 #define   EN7572_ERC_DAC_MASK		GENMASK(27, 16)
 
+#define EN7572_ERC_MDAC_REV		0x012c
+#define   EN7572_ERC_MDAC_TRIM_MASK	GENMASK(11, 8)
+
 #define EN7572_RESERVE_TIA		0x0130
 #define   EN7572_TIA_CUR_BIT		BIT(0)
 #define   EN7572_TIA_GAIN_BW_MASK	GENMASK(13, 8)
 
+#define EN7572_TX_BIAS_CTRL		0x0134
+#define   EN7572_TX_BIAS_STAGE_MASK	GENMASK(20, 16)
+#define   EN7572_TX_BIAS_STAGE_EN7572	5U
+
 #define EN7572_REP_PH_CAP_SEL		0x013c
 #define   EN7572_PGA_CAP_MASK		GENMASK(6, 5)
+#define   EN7572_PGA_OFF_TRIM_MASK	GENMASK(13, 11)
 #define   EN7572_PGA_GAIN_MASK		GENMASK(18, 16)
+#define   EN7572_PGA_BW_TRIM_MASK	GENMASK(23, 22)
+
+#define EN7572_BG_ANA_CTRL		0x0140
+#define   EN7572_BG_MODE_MASK		GENMASK(17, 16)
+
+#define EN7572_BG_TRIM_CTRL		0x0144
+#define   EN7572_BG_TRIM_MASK		GENMASK(7, 5)
+
+#define EN7572_RSSI_ANA_CTRL		0x014c
+#define   EN7572_RSSI_OCP_SEL_EN_BIT	BIT(17)
+#define   EN7572_RSSI_OCP_TH_22_BIT	BIT(22)
+#define   EN7572_RSSI_OCP_TH_23_BIT	BIT(23)
+#define   EN7572_RSSI_DARK_BYPASS_BIT	BIT(25)
+#define   EN7572_RSSI_OCP_TH_26_BIT	BIT(26)
+#define   EN7572_RSSI_OCP_TH_27_BIT	BIT(27)
+#define   EN7572_RSSI_OCP_TH_31_BIT	BIT(31)
 
 #define EN7572_TX_SD_CTRL		0x0154
 #define   EN7572_TX_SD_DAC_MASK		GENMASK(20, 12)
+#define   EN7572_TX_SD_EN_BIT		BIT(25)
+
+#define EN7572_ADC_RSSI_ANA_CTRL	0x0158
+#define   EN7572_ADC_ANA_EN_BIT		BIT(5)
+#define   EN7572_RSSI_AMP_EN_BIT	BIT(9)
+#define   EN7572_RSSI_GAIN_MASK		GENMASK(15, 12)
 
 #define EN7572_APD_CTRL			0x015c
 #define   EN7572_APD_DAC_MASK		GENMASK(7, 0)
 #define   EN7572_APD_EN_BIT		BIT(8)
 
 #define EN7572_OCP_CTRL			0x0160
+#define   EN7572_OCP_ANA_EN_BITS	(BIT(24) | BIT(25))
 #define   EN7572_OCP_EN_BIT		BIT(30)
+
+#define EN7572_APD_BOOST_CTRL		0x0164
+#define   EN7572_APD_BOOST_EN_BIT	BIT(17)
+
+#define EN7572_ANA_BIAS_CTRL_0		0x0174
+#define   EN7572_ANA_BIAS_EN_BIT	BIT(30)
+
+#define EN7572_ANA_BIAS_CTRL_1		0x0180
+#define   EN7572_ANA_BIAS_CORE_EN_BIT	BIT(0)
 
 /* Digital reset & Dual-Closed-Loop (DCL: APC + ERC) engine CSRs. */
 #define EN7572_RESET_CTRL		0x0200
@@ -89,6 +155,7 @@
 
 #define EN7572_LOOP_CTRL		0x0208
 #define   EN7572_LOOP_EN_BIT		BIT(0)
+#define   EN7572_LOOP_DCL_INIT_BIT	BIT(1)
 #define   EN7572_LOOP_SEL_MASK		GENMASK(6, 4)
 #define   EN7572_LOOP_SEL_OPEN		0U
 #define   EN7572_LOOP_SEL_DCL		2U
@@ -98,10 +165,15 @@
 #define   EN7572_DCL_IMOD_MASK		GENMASK(27, 16)
 
 #define EN7572_DCL_SAFETY_IAV		0x0214
+#define   EN7572_DCL_SUB_EN_MASK	(BIT(8) | BIT(9) | BIT(12))
 #define   EN7572_DCL_IAV_MAX_MASK	GENMASK(28, 16)
 
 #define EN7572_ERC_LOOP_CNT		0x023c
 #define   EN7572_ERC_CNT_MASK		GENMASK(3, 0)
+#define   EN7572_ERC_STEP_CFG_MASK	GENMASK(30, 16)
+
+#define EN7572_DCL_TIMING_CFG		0x0240
+#define   EN7572_DCL_TIMING_DEFAULT	0x0b0a0148U
 
 #define EN7572_DCL_SAFETY_IMOD		0x0248
 #define   EN7572_DCL_IMOD_MAX_MASK	GENMASK(11, 0)
@@ -112,13 +184,15 @@
 /* Hardware sigma-delta ADC control, accumulators & live laser readouts. */
 #define EN7572_ADC_CTRL			0x0380
 #define   EN7572_ADC_HOLD_BIT		BIT(0)
+#define   EN7572_ADC_MAN_CH_MASK	GENMASK(11, 8)
+#define   EN7572_ADC_MAN_MODE_MASK	GENMASK(13, 12)
 #define EN7572_ADC_STATUS		0x0384
 #define EN7572_ADC_CYCLE_CNT		0x0388
 #define EN7572_ADC_SAMPLE_CFG		0x0390
 #define   EN7572_ADC_ACC_COUNT_MASK	GENMASK(31, 16)
 #define   EN7572_ADC_SETTLE_MASK	GENMASK(15, 0)
 #define   EN7572_ADC_SAMPLE_CFG_128	(FIELD_PREP(EN7572_ADC_ACC_COUNT_MASK, 128U) | \
-					 FIELD_PREP(EN7572_ADC_SETTLE_MASK, 128U))
+					 FIELD_PREP(EN7572_ADC_SETTLE_MASK, 1U))
 #define EN7572_ADC_CH_CFG		0x0394
 #define EN7572_CSR_VOLT_SUM		0x039c
 #define EN7572_CSR_TEMP_SUM		0x03a0
@@ -133,31 +207,96 @@
 #define EN7572_CSR_IBIAS_IMOD		0x03c8
 #define   EN7572_CSR_IBIAS_MASK		GENMASK(11, 0)
 #define   EN7572_CSR_IMOD_MASK		GENMASK(27, 16)
+#define EN7572_IAV_IMOD_SAFE_LMT	0x03cc
+#define   EN7572_IAV_SAFE_LMT_MASK	GENMASK(12, 5)
+#define   EN7572_IAV_SAFE_LMT_DEFAULT	0x66U
+#define EN7572_TX_FAULT_DIS_SEL		0x03dc
+#define   EN7572_ROGUE_TXF_SEL_MASK	GENMASK(1, 0)
+#define   EN7572_TX_FAULT_EN_BIT	BIT(2)
 
 #define EN7572_TX_DISABLE_STATUS_REG	0x03e0
 #define   EN7572_TX_DIS_PIN_BIT		BIT(8)
 #define   EN7572_TX_DIS_SOFT_BIT	BIT(9)
 #define EN7572_OCP_STATUS_REG		0x03e4
+#define   EN7572_OCP_MON_EN_BIT		BIT(1)
 #define   EN7572_OCP_DETECTED_BIT	BIT(8)
+#define EN7572_ROGUE_ONU_CTRL		0x03e8
+#define   EN7572_ROGUE_ONU_SEL_MASK	GENMASK(1, 0)
+#define EN7572_ROGUE_ONU_CNT_0		0x03ec
+#define EN7572_ROGUE_ONU_CNT_1		0x03f0
 
 #define EN7572_RX_DIG_STATUS_REG	0x0364
 #define EN7572_CLK_MON_STATUS_REG	0x03fc
 
+/* LA impedance calibration engine (0x0400..0x0414). */
+#define EN7572_LA_CAL_CTRL		0x0400
+#define   EN7572_LA_CAL_START_BIT	BIT(1)
+#define EN7572_LA_CAL_LATCH_IN		0x0404
+#define   EN7572_LA_CAL_LATCH_BIT	BIT(5)
+#define EN7572_LA_CAL_TIMER_IN		0x0408
+#define   EN7572_LA_CAL_TIMER_MASK	GENMASK(31, 16)
+#define EN7572_LA_CAL_LATCH_DRV		0x040c
+#define EN7572_LA_CAL_TIMER_DRV		0x0410
+#define EN7572_LA_CAL_RESULT		0x0414
+#define   EN7572_LA_IN_IMP_MASK		GENMASK(4, 1)
+#define   EN7572_LA_DRV_IMP_MASK	GENMASK(12, 9)
+
 /*
- * Read-only hardware status bit 24 at 0x0424 stays 0 on a dark port and is
- * unaffected by 0x043c LOS/SD DAC sweeps (active-low LOS / active-high SD).
- * Confirmation against a live 1577 nm optical signal is pending.
+ * Hardware RX LOS comparator output: bit 24 at 0x0424 is ACTIVE-HIGH LOS
+ * (0 = optical signal detected, 1 = Loss of Signal) once the comparator
+ * control CSRs (0x0438..0x044c) and RX LA (0x0110..0x011c) are enabled.
  */
 #define EN7572_RX_LOS_COMP_REG		0x0424
-#define   EN7572_RX_SD_ACTIVE_BIT	BIT(24)
+#define   EN7572_RX_LOS_ACTIVE_BIT	BIT(24)
 
+#define EN7572_LOS_DEBOUNCE_REG		0x0438
+#define   EN7572_LOS_DEBOUNCE_MASK	GENMASK(15, 0)
 #define EN7572_LOS_CTRL_1		0x043c
+#define   EN7572_LOS_LATCH_EN_BIT	BIT(0)
+#define   EN7572_LOS_CAL_RST_BIT	BIT(1)
+#define   EN7572_LOS_COMP_EN_BIT	BIT(2)
 #define   EN7572_RX_SD_DAC_MASK		GENMASK(23, 16)
 #define   EN7572_RX_LOS_DAC_MASK	GENMASK(31, 24)
+#define EN7572_LOS_CTRL_2		0x0440
+#define   EN7572_LOS_HYS_WIN_MASK	GENMASK(23, 16)
 #define EN7572_RX_COMP_STATUS_REG	0x0448
+#define EN7572_LOS_CTRL_3		0x044c
+#define   EN7572_LOS_ASSERT_WIN_MASK	GENMASK(23, 16)
+#define   EN7572_LOS_DEASSERT_WIN_MASK	GENMASK(31, 24)
+#define EN7572_ANA_MISC_CTRL		0x0450
+#define   EN7572_ANA_MISC_EN_BIT	BIT(26)
+#define EN7572_ADC_TRIM_CTRL		0x0454
+#define   EN7572_ADC_TRIM_MASK		GENMASK(4, 0)
 
 #define EN7572_SYSTEM_STATUS_REG	0x0488
 #define   EN7572_SYS_TX_READY		BIT(0)
+
+/* Analog power-down / rail gate override CSRs (0x0500..0x051c). */
+#define EN7572_PWR_GATE_0		0x0500
+#define   EN7572_PWR_GATE_DCL_PD_BIT	BIT(17)
+#define EN7572_PWR_GATE_1		0x0504
+#define   EN7572_PWR_GATE_APD_PD_BIT	BIT(16)
+#define EN7572_PWR_TRIM_CTRL		0x0514
+#define   EN7572_PWR_TRIM_MASK		GENMASK(7, 0)
+#define EN7572_PWR_CTRL_2		0x051c
+#define   EN7572_PWR_CTRL_APD_EN_BIT	BIT(12)
+
+/* On-chip factory EFUSE controller CSRs (0x3300..0x338c). */
+#define EN7572_EFUSE_CTRL		0x3300
+#define   EN7572_EFUSE_READ_CMD		1U
+#define EN7572_EFUSE_ADDR		0x3304
+#define EN7572_EFUSE_STATUS		0x3308
+#define   EN7572_EFUSE_READY_BIT	BIT(0)
+#define EN7572_EFUSE_RDATA		0x3314
+#define EN7572_EFUSE_KEY_1		0x3334
+#define EN7572_EFUSE_KEY_2		0x338c
+#define EN7572_EFUSE_UNLOCK_KEY1	0xde7502bcU
+#define EN7572_EFUSE_UNLOCK_KEY2	0x78d39bf1U
+#define EN7572_EFUSE_TEMP_ZERO_Q8	353280LL
+
+/* APD breakdown guard: stop sweep at +520 ADC counts and hold Vbr - 3.0 V. */
+#define EN7572_APD_VBR_RSSI_DELTA	520U
+#define EN7572_APD_VBR_MARGIN_DAC	15U
 
 /* Electrical link settings between EN7572 and Airoha PON PHY / PCS. */
 #define EN7572_GEPON_XPON_SETTING	0x0000014f
@@ -214,9 +353,13 @@
 #define EN7572_BOB_APC_LUT_EN		0xceU
 #define EN7572_BOB_ERC_LUT_EN		0xcfU
 #define EN7572_BOB_TX_SD_DAC		0xd4U
+#define EN7572_BOB_ROGUE_ONU_SEL	0xd7U
+#define EN7572_BOB_ROGUE_ONU_CNT	0xd8U
 #define EN7572_BOB_RX_OCP		0xdcU
 #define EN7572_BOB_RX_LOS_DAC		0xdeU
 #define EN7572_BOB_RX_SD_DAC		0xdfU
+#define EN7572_BOB_IAV_SAFETY_LIMIT	0xe0U
+#define EN7572_BOB_ROGUE_TXF_SEL	0xe2U
 #define EN7572_BOB_IAV_MAX_LIMIT	0xe4U
 #define EN7572_BOB_IMOD_MAX_LIMIT	0xe5U
 #define EN7572_BOB_APC_RED_LMT		0xe7U
@@ -261,13 +404,20 @@ static unsigned int adc_rssi_shift = 7;
 module_param(adc_rssi_shift, uint, 0644);
 MODULE_PARM_DESC(adc_rssi_shift, "Right-shift applied to 128-sample CSR_RSSI_SUM (0x03a8) for 16-bit RSSI code");
 
+static int apd_dac_override = -1;
+module_param(apd_dac_override, int, 0644);
+MODULE_PARM_DESC(apd_dac_override, "Optional manual APD boost DAC code (0..248, -1 = automatic BOB + Vbr guard)");
+
 struct en7572_telemetry_cache {
 	s16 temp_q8;
+	s16 bosa_temp_q8;
 	u16 vcc_100uv;
 	u16 tx_bias_2ua;
 	u16 tx_power_01uw;
 	u16 rx_power_01uw;
 	u8 apd_dac;
+	u8 la_in_imp;
+	u8 la_drv_imp;
 	bool dcl_active;
 	bool ocp_tripped;
 	u32 raw_volt_sum;
@@ -289,6 +439,16 @@ struct en7572 {
 	u16 chip_rev;
 	bool bob_a0_valid;
 	bool bob_a2_valid;
+	bool efuse_valid;
+	u8 efuse_bg_trim;
+	u8 efuse_adc_trim;
+	u8 efuse_tx_trim;
+	u8 efuse_pwr_trim;
+	u16 efuse_temp_slope;
+	u16 efuse_temp_off;
+	bool apd_vbr_valid;
+	u8 apd_vbr_dac;
+	int apd_vbr_temp_c;
 	bool prepared;
 	enum airoha_pon_frontend_mode prepared_mode;
 	int active_bob_base;
@@ -662,7 +822,36 @@ static bool en7572_compute_apd_dac(const struct en7572 *en, int temp_c,
 	ddac = dac_knots[seg + 1] - dac_knots[seg];
 	dac = dac_knots[seg] +
 	      DIV_ROUND_CLOSEST((target_q3 - v_knots[seg]) * ddac, dv);
-	*dac_out = (u8)clamp(dac, 0x00, 0xf8);
+	dac = clamp(dac, 0x00, 0xf8);
+
+	/*
+	 * Enforce the measured avalanche breakdown safety margin (Vbr - 3.0 V)
+	 * tracked across BOSA temperature so the APD stays at optimal gain and
+	 * never enters excess-noise breakdown.
+	 */
+	if (en->apd_vbr_valid) {
+		int dt = temp_c - en->apd_vbr_temp_c;
+		int slope_v = (dt >= 0) ?
+			      en7572_bob_u8(en, EN7572_BOB_A2_BASE,
+					    EN7572_BOB_SLOPE_UP) :
+			      en7572_bob_u8(en, EN7572_BOB_A2_BASE,
+					    EN7572_BOB_SLOPE_DN);
+		int dv_q3, ddac_t, vbr_t, safe_max;
+
+		if (slope_v == 0xff)
+			slope_v = 0;
+		dv_q3 = (dt * slope_v) / 128;
+		ddac_t = (dv > 0) ? DIV_ROUND_CLOSEST(dv_q3 * ddac, dv) : 0;
+		vbr_t = (int)en->apd_vbr_dac + ddac_t;
+		safe_max = max(0, vbr_t - (int)EN7572_APD_VBR_MARGIN_DAC);
+		if (dac > safe_max)
+			dac = safe_max;
+	}
+
+	if (apd_dac_override >= 0)
+		dac = clamp(apd_dac_override, 0x00, 0xf8);
+
+	*dac_out = (u8)dac;
 	return true;
 }
 
@@ -775,18 +964,518 @@ static unsigned int en7572_temp_lut_index(int temp_c)
 }
 
 /*
+ * Configure the RX Limiting Amplifier (LA), execute its on-chip input/driver
+ * impedance sweep calibration, and apply nominal 10G RX output pre-emphasis.
+ * Caller holds en->lock.
+ */
+static int en7572_init_rx_la_locked(struct en7572 *en)
+{
+	u32 cal_res = 0;
+	unsigned int code;
+	int ret;
+
+	ret = en7572_update_bits(en, EN7572_LA_CTRL_0,
+				 EN7572_LA_BIAS_MASK | EN7572_LA_GAIN_SEL_MASK,
+				 FIELD_PREP(EN7572_LA_BIAS_MASK, 0x0bU) |
+				 FIELD_PREP(EN7572_LA_GAIN_SEL_MASK, 1U));
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LA_DRV_CTRL,
+				 EN7572_LA_DRV_EN_BIT |
+				 EN7572_LA_PE_SWING_MASK |
+				 EN7572_LA_PE_TAIL_MASK,
+				 EN7572_LA_DRV_EN_BIT |
+				 FIELD_PREP(EN7572_LA_PE_SWING_MASK, 25U) |
+				 FIELD_PREP(EN7572_LA_PE_TAIL_MASK, 0U));
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LA_BW_CTRL, EN7572_LA_BW_MASK,
+				 FIELD_PREP(EN7572_LA_BW_MASK, 5U));
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LA_CAL_TIMER_IN,
+				 EN7572_LA_CAL_TIMER_MASK,
+				 FIELD_PREP(EN7572_LA_CAL_TIMER_MASK, 1250U));
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LA_CAL_TIMER_DRV,
+				 EN7572_LA_CAL_TIMER_MASK,
+				 FIELD_PREP(EN7572_LA_CAL_TIMER_MASK, 1250U));
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LA_CAL_CTRL,
+				 EN7572_LA_CAL_START_BIT,
+				 EN7572_LA_CAL_START_BIT);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LA_CTRL_0,
+				 EN7572_LA_CAL_MODE_MASK,
+				 FIELD_PREP(EN7572_LA_CAL_MODE_MASK, 0x0eU));
+	if (ret)
+		return ret;
+
+	for (code = 1; code <= 15; code++) {
+		ret = en7572_update_bits(en, EN7572_LA_IMP_SWEEP,
+					 EN7572_LA_IMP_CODE_MASK,
+					 FIELD_PREP(EN7572_LA_IMP_CODE_MASK,
+						    code));
+		if (ret)
+			return ret;
+		usleep_range(1000, 1500);
+	}
+
+	ret = en7572_update_bits(en, EN7572_LA_CAL_LATCH_IN,
+				 EN7572_LA_CAL_LATCH_BIT,
+				 EN7572_LA_CAL_LATCH_BIT);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LA_CAL_LATCH_DRV,
+				 EN7572_LA_CAL_LATCH_BIT,
+				 EN7572_LA_CAL_LATCH_BIT);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LA_CTRL_0,
+				 EN7572_LA_EN_BIT | EN7572_LA_PE_BYPASS_BIT |
+				 EN7572_LA_MUTE_BIT, EN7572_LA_EN_BIT);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LA_DRV_CTRL,
+				 EN7572_LA_PE_HIGH_BIT |
+				 EN7572_LA_PE_SWING_MASK |
+				 EN7572_LA_PE_BOOST_MASK |
+				 EN7572_LA_PE_TAIL_MASK,
+				 FIELD_PREP(EN7572_LA_PE_SWING_MASK, 27U) |
+				 FIELD_PREP(EN7572_LA_PE_BOOST_MASK, 31U) |
+				 FIELD_PREP(EN7572_LA_PE_TAIL_MASK, 55U));
+	if (ret)
+		return ret;
+
+	ret = en7572_read_u32(en->runtime, EN7572_LA_CAL_RESULT, &cal_res);
+	if (!ret) {
+		en->diag.la_in_imp = FIELD_GET(EN7572_LA_IN_IMP_MASK, cal_res);
+		en->diag.la_drv_imp = FIELD_GET(EN7572_LA_DRV_IMP_MASK, cal_res);
+	}
+
+	return ret;
+}
+
+/*
+ * Enable the hardware RX LOS / Signal-Detect comparator and load calibrated
+ * BOB A2 thresholds. Caller holds en->lock.
+ */
+static int en7572_init_rx_los_locked(struct en7572 *en)
+{
+	u8 los_dac = 0x03, sd_dac = 0x06;
+	int ret;
+
+	ret = en7572_update_bits(en, EN7572_LA_CTRL_0, EN7572_LA_MUTE_BIT, 0);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LOS_CTRL_1,
+				 EN7572_LOS_CAL_RST_BIT |
+				 EN7572_LOS_LATCH_EN_BIT,
+				 EN7572_LOS_CAL_RST_BIT |
+				 EN7572_LOS_LATCH_EN_BIT);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LOS_CTRL_3,
+				 EN7572_LOS_DEASSERT_WIN_MASK, 0);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LOS_CTRL_1,
+				 EN7572_LOS_CAL_RST_BIT |
+				 EN7572_LOS_COMP_EN_BIT,
+				 EN7572_LOS_COMP_EN_BIT);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LOS_DEBOUNCE_REG,
+				 EN7572_LOS_DEBOUNCE_MASK,
+				 FIELD_PREP(EN7572_LOS_DEBOUNCE_MASK, 2U));
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LOS_CTRL_2,
+				 EN7572_LOS_HYS_WIN_MASK,
+				 FIELD_PREP(EN7572_LOS_HYS_WIN_MASK, 0xffU));
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LOS_CTRL_3,
+				 EN7572_LOS_ASSERT_WIN_MASK,
+				 FIELD_PREP(EN7572_LOS_ASSERT_WIN_MASK, 0xffU));
+	if (ret)
+		return ret;
+
+	if (en->bob_a2_valid) {
+		u8 cal_los = en7572_bob_u8(en, EN7572_BOB_A2_BASE,
+					   EN7572_BOB_RX_LOS_DAC);
+		u8 cal_sd = en7572_bob_u8(en, EN7572_BOB_A2_BASE,
+					  EN7572_BOB_RX_SD_DAC);
+
+		if (cal_los != 0 && cal_los != 0xff)
+			los_dac = cal_los;
+		if (cal_sd != 0 && cal_sd != 0xff)
+			sd_dac = cal_sd;
+	}
+
+	return en7572_update_bits(en, EN7572_LOS_CTRL_1,
+				  EN7572_RX_LOS_DAC_MASK |
+				  EN7572_RX_SD_DAC_MASK |
+				  EN7572_LOS_LATCH_EN_BIT,
+				  FIELD_PREP(EN7572_RX_LOS_DAC_MASK, los_dac) |
+				  FIELD_PREP(EN7572_RX_SD_DAC_MASK, sd_dac) |
+				  EN7572_LOS_LATCH_EN_BIT);
+}
+
+/*
+ * Read one byte from the EN7572 on-chip factory EFUSE controller.
+ * Caller holds en->lock.
+ */
+static int en7572_read_efuse_byte_locked(struct en7572 *en, u16 idx, u8 *out)
+{
+	u32 status = 0, rdata = 0;
+	int ret;
+
+	ret = en7572_write_u32(en->runtime, EN7572_EFUSE_KEY_1,
+			       EN7572_EFUSE_UNLOCK_KEY1);
+	if (!ret)
+		ret = en7572_write_u32(en->runtime, EN7572_EFUSE_KEY_2,
+				       EN7572_EFUSE_UNLOCK_KEY2);
+	if (!ret)
+		ret = en7572_write_u32(en->runtime, EN7572_EFUSE_ADDR,
+				       idx & 0x7ffU);
+	if (!ret)
+		ret = en7572_write_u32(en->runtime, EN7572_EFUSE_CTRL,
+				       EN7572_EFUSE_READ_CMD);
+	if (ret)
+		goto clear_keys;
+
+	usleep_range(1500, 2500);
+	ret = en7572_read_u32(en->runtime, EN7572_EFUSE_STATUS, &status);
+	if (!ret && (status & EN7572_EFUSE_READY_BIT))
+		ret = en7572_read_u32(en->runtime, EN7572_EFUSE_RDATA, &rdata);
+	else if (!ret)
+		ret = -EAGAIN;
+
+clear_keys:
+	en7572_write_u32(en->runtime, EN7572_EFUSE_KEY_1, 0);
+	en7572_write_u32(en->runtime, EN7572_EFUSE_KEY_2, 0);
+
+	if (!ret)
+		*out = (u8)(rdata & 0xffU);
+	return ret;
+}
+
+static void en7572_load_efuse_locked(struct en7572 *en)
+{
+	u8 b[0x12] = { 0 };
+	static const u8 indices[] = {
+		0x02, 0x03, 0x08, 0x0a, 0x0b, 0x0c, 0x10, 0x11
+	};
+	unsigned int i;
+
+	en->efuse_valid = false;
+	for (i = 0; i < ARRAY_SIZE(indices); i++) {
+		if (en7572_read_efuse_byte_locked(en, indices[i],
+						  &b[indices[i]]))
+			return;
+	}
+
+	if (b[0x02] == 0xff && b[0x03] == 0xff && b[0x10] == 0xff)
+		return;
+
+	en->efuse_bg_trim = (b[0x02] >> 3) & 0x7U;
+	en->efuse_adc_trim = b[0x03] & 0x1fU;
+	en->efuse_tx_trim = b[0x08] & 0x3fU;
+	en->efuse_pwr_trim = b[0x0c];
+	en->efuse_temp_off = ((u16)b[0x0b] << 8) | b[0x0a];
+	en->efuse_temp_slope = ((u16)b[0x11] << 8) | b[0x10];
+	en->efuse_valid = true;
+}
+
+/*
+ * Sample die temperature via the dedicated manual sigma-delta ADC channel
+ * (0x0380 mode=2 ch=3 -> 0x0388) calibrated by on-chip EFUSE slope.
+ * Caller holds en->lock.
+ */
+static int en7572_sample_die_temp_q8_locked(struct en7572 *en, s16 *out_q8)
+{
+	u32 raw = 0;
+	s64 q8;
+	int ret;
+
+	if (!en->efuse_valid || en->efuse_temp_slope < 2000 ||
+	    en->efuse_temp_slope > 12000)
+		return -ENODATA;
+
+	ret = en7572_update_bits(en, EN7572_ADC_CTRL, EN7572_ADC_HOLD_BIT,
+				 EN7572_ADC_HOLD_BIT);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_ADC_CTRL, EN7572_ADC_MAN_MODE_MASK,
+				 FIELD_PREP(EN7572_ADC_MAN_MODE_MASK, 2U));
+	if (ret)
+		goto restore;
+
+	usleep_range(1000, 1500);
+
+	ret = en7572_update_bits(en, EN7572_ADC_CTRL, EN7572_ADC_MAN_CH_MASK,
+				 FIELD_PREP(EN7572_ADC_MAN_CH_MASK, 3U));
+	if (ret)
+		goto restore;
+
+	usleep_range(12000, 15000);
+	ret = en7572_read_u32(en->runtime, EN7572_ADC_CYCLE_CNT, &raw);
+
+restore:
+	en7572_update_bits(en, EN7572_ADC_CTRL,
+			   EN7572_ADC_MAN_MODE_MASK | EN7572_ADC_MAN_CH_MASK |
+			   EN7572_ADC_HOLD_BIT, 0);
+	if (ret || raw == 0 || raw == U32_MAX)
+		return ret ? ret : -ENODATA;
+
+	q8 = (((s64)(raw >> 7) * (s64)en->efuse_temp_slope) >> 9) -
+	     EN7572_EFUSE_TEMP_ZERO_Q8;
+	*out_q8 = (s16)clamp_t(s64, q8, -40 * 256, 125 * 256);
+	return 0;
+}
+
+/*
+ * Enable hardware RX APD Overcurrent Protection using the BOB A2[0xdc]
+ * threshold profile after the boost rail has settled (avoiding turn-on inrush).
+ * Caller holds en->lock.
+ */
+static int en7572_enable_ocp_locked(struct en7572 *en)
+{
+	u8 rx_ocp;
+	int ret;
+
+	if (!en->bob_a2_valid)
+		return 0;
+
+	rx_ocp = en7572_bob_u8(en, EN7572_BOB_A2_BASE, EN7572_BOB_RX_OCP);
+	if (rx_ocp == 0)
+		return 0;
+
+	switch (rx_ocp) {
+	case 2:
+		ret = en7572_update_bits(en, EN7572_RSSI_ANA_CTRL,
+					 EN7572_RSSI_OCP_TH_22_BIT |
+					 EN7572_RSSI_OCP_TH_26_BIT,
+					 EN7572_RSSI_OCP_TH_22_BIT);
+		break;
+	case 3:
+		ret = en7572_update_bits(en, EN7572_RSSI_ANA_CTRL,
+					 EN7572_RSSI_OCP_TH_23_BIT |
+					 EN7572_RSSI_OCP_TH_26_BIT,
+					 EN7572_RSSI_OCP_TH_23_BIT);
+		break;
+	case 4:
+		ret = en7572_update_bits(en, EN7572_RSSI_ANA_CTRL,
+					 EN7572_RSSI_OCP_TH_26_BIT |
+					 EN7572_RSSI_OCP_TH_27_BIT, 0);
+		break;
+	case 5:
+		ret = en7572_update_bits(en, EN7572_RSSI_ANA_CTRL,
+					 EN7572_RSSI_OCP_TH_26_BIT |
+					 EN7572_RSSI_OCP_TH_31_BIT, 0);
+		break;
+	default:
+		/* Case 1 / 0xff (factory default): preserve reset threshold bits. */
+		ret = 0;
+		break;
+	}
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_RSSI_ANA_CTRL,
+				 EN7572_RSSI_OCP_SEL_EN_BIT,
+				 EN7572_RSSI_OCP_SEL_EN_BIT);
+	if (ret)
+		return ret;
+
+	return en7572_update_bits(en, EN7572_OCP_CTRL,
+				  EN7572_OCP_ANA_EN_BITS | EN7572_OCP_EN_BIT,
+				  EN7572_OCP_ANA_EN_BITS | EN7572_OCP_EN_BIT);
+}
+
+/*
+ * Step EN7572_APD_CTRL smoothly toward target_dac so large upward voltage jumps
+ * never inject boost-capacitor inrush spikes that latch hardware RX OCP.
+ * Caller holds en->lock.
+ */
+static int en7572_set_apd_dac_locked(struct en7572 *en, u8 target_dac,
+				     bool ocp_armed)
+{
+	int cur = en->diag.apd_dac;
+	int diff = (int)target_dac - cur;
+	bool pause_ocp = ocp_armed && (diff > 4 || diff < -4);
+	int ret = 0;
+
+	if (pause_ocp) {
+		ret = en7572_update_bits(en, EN7572_OCP_CTRL,
+					 EN7572_OCP_EN_BIT, 0);
+		if (ret)
+			return ret;
+	}
+
+	if (diff > 2) {
+		while (cur < (int)target_dac) {
+			cur = min_t(int, cur + 2, (int)target_dac);
+			ret = en7572_update_bits(en, EN7572_APD_CTRL,
+						 EN7572_APD_DAC_MASK |
+						 EN7572_APD_EN_BIT,
+						 FIELD_PREP(EN7572_APD_DAC_MASK,
+							    cur) |
+						 EN7572_APD_EN_BIT);
+			if (ret)
+				goto out_rearm;
+			en->diag.apd_dac = (u8)cur;
+			if (cur < (int)target_dac)
+				usleep_range(5000, 8000);
+		}
+	} else {
+		ret = en7572_update_bits(en, EN7572_APD_CTRL,
+					 EN7572_APD_DAC_MASK |
+					 EN7572_APD_EN_BIT,
+					 FIELD_PREP(EN7572_APD_DAC_MASK,
+						    target_dac) |
+					 EN7572_APD_EN_BIT);
+		if (ret)
+			goto out_rearm;
+		en->diag.apd_dac = target_dac;
+	}
+
+	if (pause_ocp)
+		msleep(20);
+
+out_rearm:
+	if (pause_ocp)
+		en7572_enable_ocp_locked(en);
+	return ret;
+}
+
+/*
+ * Bounded, non-destructive sweep to locate the physical APD avalanche knee
+ * while avoiding false trips when live optical power (LOS = 0) is present.
+ * On a dark port, any rise >= 520 ADC counts above dac=0x00 is pure avalanche
+ * dark current.  On an illuminated port, normal APD multiplication M(V)
+ * smoothly amplifies the dac=0x00 photocurrent (photo_base = base - roff), so
+ * we scale the total-rise threshold and pair it with a per-step slope knee
+ * detector so normal FTTH light (-25..-10 dBm) does not prematurely clamp
+ * Vapd below the calibrated operating point.
+ * Caller holds en->lock with APD boost enabled at dac=0x00 and OCP off.
+ */
+static void en7572_calibrate_apd_vbr_locked(struct en7572 *en, int bosa_temp_c,
+					    u8 bob_dac)
+{
+	u32 rssi_sum = 0, los_comp = 0;
+	u32 base_code, prev_code, cur_code, photo_base = 0;
+	u32 total_thresh, step_thresh, step_delta;
+	u16 roff;
+	bool lit = false;
+	unsigned int limit, d;
+
+	en->apd_vbr_valid = false;
+	if (!en->bob_a2_valid)
+		return;
+
+	if (en7572_read_u32(en->runtime, EN7572_CSR_RSSI_SUM, &rssi_sum) ||
+	    rssi_sum == 0 || rssi_sum == U32_MAX)
+		return;
+	base_code = rssi_sum >> min(adc_rssi_shift, 24U);
+
+	if (!en7572_read_u32(en->runtime, EN7572_RX_LOS_COMP_REG, &los_comp))
+		lit = !(los_comp & EN7572_RX_LOS_ACTIVE_BIT);
+
+	roff = en7572_bob_u16(en, EN7572_BOB_A2_BASE, EN7572_BOB_RSSI_OFFSET);
+	if (lit && roff > 0 && roff < 0xffffU && base_code > roff)
+		photo_base = base_code - roff;
+
+	if (lit && photo_base >= 40U) {
+		total_thresh = max_t(u32, EN7572_APD_VBR_RSSI_DELTA,
+				     photo_base * 4U);
+		step_thresh = max_t(u32, 250U, photo_base);
+	} else {
+		total_thresh = EN7572_APD_VBR_RSSI_DELTA;
+		step_thresh = EN7572_APD_VBR_RSSI_DELTA;
+	}
+
+	/*
+	 * Only sweep up to bob_dac + margin + 2: if Vbr is safely above that,
+	 * the factory BOB curve already satisfies V <= Vbr - 3.0 V.
+	 */
+	limit = min_t(unsigned int,
+		      (unsigned int)bob_dac + EN7572_APD_VBR_MARGIN_DAC + 2U,
+		      0xa0U);
+
+	prev_code = base_code;
+	for (d = 0x10U; d <= limit; d += 2U) {
+		bool knee;
+
+		if (en7572_update_bits(en, EN7572_APD_CTRL,
+				       EN7572_APD_DAC_MASK | EN7572_APD_EN_BIT,
+				       FIELD_PREP(EN7572_APD_DAC_MASK, d) |
+				       EN7572_APD_EN_BIT))
+			return;
+		en->diag.apd_dac = (u8)d;
+		/* Wait one full 128-sample sigma-delta ADC cycle to avoid lag. */
+		usleep_range(35000, 40000);
+		if (en7572_read_u32(en->runtime, EN7572_CSR_RSSI_SUM, &rssi_sum))
+			return;
+		cur_code = rssi_sum >> min(adc_rssi_shift, 24U);
+		step_delta = (cur_code > prev_code) ? (cur_code - prev_code) : 0;
+		knee = (cur_code >= base_code + total_thresh) ||
+		       (cur_code >= 0xc000U) ||
+		       (lit && photo_base >= 40U && d >= 0x18U &&
+			step_delta >= step_thresh);
+		prev_code = cur_code;
+		if (knee) {
+			en->apd_vbr_valid = true;
+			en->apd_vbr_dac = (u8)d;
+			en->apd_vbr_temp_c = bosa_temp_c;
+			dev_info(&en->program->dev,
+				 "APD Vbr guard: knee at dac=0x%02x (lit=%u base=%u photo=%u cur=%u step=%u bosa=%dC) -> max safe dac=0x%02x\n",
+				 en->apd_vbr_dac, lit, base_code, photo_base,
+				 cur_code, step_delta, bosa_temp_c,
+				 d > EN7572_APD_VBR_MARGIN_DAC ?
+					 d - EN7572_APD_VBR_MARGIN_DAC : 0);
+			return;
+		}
+	}
+}
+
+/*
  * Reset EN7572 digital/analog blocks while keeping the internal MD32 MCU
  * permanently disabled (0x3018 = 0) and external optical burst gated off.
  */
 static int en7572_hw_init_host_mode_locked(struct en7572 *en)
 {
-	u8 rx_ocp, los_dac, sd_dac;
 	u16 tx_sd_dac;
+	s16 die_temp_q8;
+	s8 temp_off = 0;
+	int bosa_temp_c = 25;
+	u8 bob_dac = 0;
 	int ret;
 
 	if (en->tx_disable)
 		gpiod_set_value_cansleep(en->tx_disable, 1);
 	en->apd_enabled = false;
+	en->apd_vbr_valid = false;
 	en->diag.apd_dac = 0;
 	en->diag.dcl_active = false;
 
@@ -856,11 +1545,141 @@ static int en7572_hw_init_host_mode_locked(struct en7572 *en)
 	if (ret)
 		return ret;
 
+	/* Load on-chip factory EFUSE analog/ADC/thermal calibration trims. */
+	en7572_load_efuse_locked(en);
+
+	/* 5. Initialize core analog bias rails, EFUSE trims, and DCL defaults. */
+	ret = en7572_update_bits(en, EN7572_BEN_CTRL, EN7572_TX_MODE_BIT6,
+				 EN7572_TX_MODE_BIT6);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_LOOP_CTRL, EN7572_LOOP_DCL_INIT_BIT,
+				 0);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_ERC_LOOP_CNT,
+				 EN7572_ERC_STEP_CFG_MASK,
+				 FIELD_PREP(EN7572_ERC_STEP_CFG_MASK, 0x111U));
+	if (ret)
+		return ret;
+
+	ret = en7572_write_u32(en->runtime, EN7572_DCL_TIMING_CFG,
+			       EN7572_DCL_TIMING_DEFAULT);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_TX_LOAD_CTRL, EN7572_TX_LOAD_MASK,
+				 0);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_TX_BIAS_CTRL,
+				 EN7572_TX_BIAS_STAGE_MASK,
+				 FIELD_PREP(EN7572_TX_BIAS_STAGE_MASK,
+					    EN7572_TX_BIAS_STAGE_EN7572));
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_IAV_IMOD_SAFE_LMT,
+				 EN7572_IAV_SAFE_LMT_MASK,
+				 FIELD_PREP(EN7572_IAV_SAFE_LMT_MASK,
+					    EN7572_IAV_SAFE_LMT_DEFAULT));
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_ERC_MDAC_REV,
+				 EN7572_ERC_MDAC_TRIM_MASK,
+				 FIELD_PREP(EN7572_ERC_MDAC_TRIM_MASK, 6U));
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_BG_ANA_CTRL, EN7572_BG_MODE_MASK,
+				 FIELD_PREP(EN7572_BG_MODE_MASK, 1U));
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_REP_PH_CAP_SEL,
+				 EN7572_PGA_OFF_TRIM_MASK |
+				 EN7572_PGA_BW_TRIM_MASK, 0);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_ANA_MISC_CTRL,
+				 EN7572_ANA_MISC_EN_BIT,
+				 EN7572_ANA_MISC_EN_BIT);
+	if (ret)
+		return ret;
+
+	if (en->efuse_valid) {
+		ret = en7572_update_bits(en, EN7572_BG_TRIM_CTRL,
+					 EN7572_BG_TRIM_MASK,
+					 FIELD_PREP(EN7572_BG_TRIM_MASK,
+						    en->efuse_bg_trim));
+		if (ret)
+			return ret;
+
+		ret = en7572_update_bits(en, EN7572_ADC_TRIM_CTRL,
+					 EN7572_ADC_TRIM_MASK,
+					 FIELD_PREP(EN7572_ADC_TRIM_MASK,
+						    en->efuse_adc_trim));
+		if (ret)
+			return ret;
+
+		ret = en7572_update_bits(en, EN7572_TX_DRV_CTRL,
+					 EN7572_TX_DRV_TRIM_MASK,
+					 FIELD_PREP(EN7572_TX_DRV_TRIM_MASK,
+						    en->efuse_tx_trim));
+		if (ret)
+			return ret;
+
+		ret = en7572_update_bits(en, EN7572_PWR_TRIM_CTRL,
+					 EN7572_PWR_TRIM_MASK,
+					 FIELD_PREP(EN7572_PWR_TRIM_MASK,
+						    en->efuse_pwr_trim));
+		if (ret)
+			return ret;
+	}
+
+	ret = en7572_update_bits(en, EN7572_TX_FAULT_DIS_SEL,
+				 EN7572_TX_FAULT_EN_BIT,
+				 EN7572_TX_FAULT_EN_BIT);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_PWR_GATE_0,
+				 EN7572_PWR_GATE_DCL_PD_BIT, 0);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_ANA_BIAS_CTRL_1,
+				 EN7572_ANA_BIAS_CORE_EN_BIT,
+				 EN7572_ANA_BIAS_CORE_EN_BIT);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_ANA_BIAS_CTRL_0,
+				 EN7572_ANA_BIAS_EN_BIT,
+				 EN7572_ANA_BIAS_EN_BIT);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_DCL_SAFETY_IAV,
+				 EN7572_DCL_SUB_EN_MASK,
+				 EN7572_DCL_SUB_EN_MASK);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_OCP_STATUS_REG,
+				 EN7572_OCP_MON_EN_BIT,
+				 EN7572_OCP_MON_EN_BIT);
+	if (ret)
+		return ret;
+
 	/*
-	 * 5. Start continuous 128-sample round-robin sigma-delta ADC.
-	 * RESET_CTRL leaves 0x0380 bit 0 = 1 (HOLD) and 0x0390 = 0x00080008;
-	 * always hold ADC before changing 0x0390 so the counter never misses
-	 * the new accumulation target mid-sweep.
+	 * 6. Start continuous 128-sample round-robin sigma-delta ADC and pulse
+	 * the ADC analog front-end reset/enable bit (0x0158[5]).
 	 */
 	ret = en7572_update_bits(en, EN7572_ADC_CTRL, EN7572_ADC_HOLD_BIT,
 				 EN7572_ADC_HOLD_BIT);
@@ -872,62 +1691,126 @@ static int en7572_hw_init_host_mode_locked(struct en7572 *en)
 	if (ret)
 		return ret;
 
+	ret = en7572_update_bits(en, EN7572_ADC_RSSI_ANA_CTRL,
+				 EN7572_ADC_ANA_EN_BIT, 0);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_ADC_RSSI_ANA_CTRL,
+				 EN7572_ADC_ANA_EN_BIT, EN7572_ADC_ANA_EN_BIT);
+	if (ret)
+		return ret;
+
 	ret = en7572_update_bits(en, EN7572_ADC_CTRL, EN7572_ADC_HOLD_BIT, 0);
 	if (ret)
 		return ret;
 
-	if (!en->bob_a2_valid)
-		return 0;
+	/* 7. Calibrate RX Limiting Amplifier and enable hardware LOS/SD path. */
+	ret = en7572_init_rx_la_locked(en);
+	if (ret)
+		return ret;
 
-	/* 6. Program calibrated RX LOS / SD comparator thresholds & OCP. */
-	los_dac = en7572_bob_u8(en, EN7572_BOB_A2_BASE, EN7572_BOB_RX_LOS_DAC);
-	sd_dac = en7572_bob_u8(en, EN7572_BOB_A2_BASE, EN7572_BOB_RX_SD_DAC);
-	if (los_dac != 0xff && los_dac != 0) {
-		ret = en7572_update_bits(en, EN7572_LOS_CTRL_1,
-					 EN7572_RX_LOS_DAC_MASK,
-					 FIELD_PREP(EN7572_RX_LOS_DAC_MASK,
-						    los_dac));
-		if (ret)
-			return ret;
-	}
-	if (sd_dac != 0xff && sd_dac != 0) {
-		ret = en7572_update_bits(en, EN7572_LOS_CTRL_1,
-					 EN7572_RX_SD_DAC_MASK,
-					 FIELD_PREP(EN7572_RX_SD_DAC_MASK,
-						    sd_dac));
-		if (ret)
-			return ret;
-	}
+	ret = en7572_init_rx_los_locked(en);
+	if (ret)
+		return ret;
 
-	tx_sd_dac = en7572_bob_u16(en, EN7572_BOB_A2_BASE, EN7572_BOB_TX_SD_DAC);
-	if (tx_sd_dac != 0 && tx_sd_dac <= 0x1ffU) {
-		ret = en7572_update_bits(en, EN7572_TX_SD_CTRL,
-					 EN7572_TX_SD_DAC_MASK,
-					 FIELD_PREP(EN7572_TX_SD_DAC_MASK,
-						    tx_sd_dac));
-		if (ret)
-			return ret;
+	if (en->bob_a2_valid) {
+		tx_sd_dac = en7572_bob_u16(en, EN7572_BOB_A2_BASE,
+					   EN7572_BOB_TX_SD_DAC);
+		if (tx_sd_dac != 0 && tx_sd_dac <= 0x1ffU) {
+			ret = en7572_update_bits(en, EN7572_TX_SD_CTRL,
+						 EN7572_TX_SD_DAC_MASK |
+						 EN7572_TX_SD_EN_BIT,
+						 FIELD_PREP(EN7572_TX_SD_DAC_MASK,
+							    tx_sd_dac) |
+						 EN7572_TX_SD_EN_BIT);
+			if (ret)
+				return ret;
+		}
 	}
 
-	rx_ocp = en7572_bob_u8(en, EN7572_BOB_A2_BASE, EN7572_BOB_RX_OCP);
-	if (rx_ocp == 1) {
-		ret = en7572_update_bits(en, EN7572_OCP_CTRL,
-					 EN7572_OCP_EN_BIT, EN7572_OCP_EN_BIT);
-		if (ret)
-			return ret;
-	}
+	/*
+	 * 8. Power on APD boost rail at dac=0x00 first (with OCP disabled to
+	 * avoid turn-on inrush trips), enable RSSI current-mirror path, clear
+	 * dark-offset bypass (0x014c[25] = 0), measure Vbr guard, then apply
+	 * optimal thermally-tracked APD DAC and arm hardware OCP.
+	 */
+	ret = en7572_update_bits(en, EN7572_APD_CTRL,
+				 EN7572_APD_DAC_MASK | EN7572_APD_EN_BIT,
+				 FIELD_PREP(EN7572_APD_DAC_MASK, 0U) |
+				 EN7572_APD_EN_BIT);
+	if (ret)
+		return ret;
 
-	/* 7. Seed initial 25 C APD bias voltage if calibrated in BOB A2. */
-	if (en7572_compute_apd_dac(en, 25, &en->diag.apd_dac)) {
-		ret = en7572_update_bits(en, EN7572_APD_CTRL,
-					 EN7572_APD_DAC_MASK | EN7572_APD_EN_BIT,
-					 FIELD_PREP(EN7572_APD_DAC_MASK,
-						    en->diag.apd_dac) |
-					 EN7572_APD_EN_BIT);
+	ret = en7572_update_bits(en, EN7572_APD_BOOST_CTRL,
+				 EN7572_APD_BOOST_EN_BIT,
+				 EN7572_APD_BOOST_EN_BIT);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_PWR_GATE_1,
+				 EN7572_PWR_GATE_APD_PD_BIT, 0);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_PWR_CTRL_2,
+				 EN7572_PWR_CTRL_APD_EN_BIT,
+				 EN7572_PWR_CTRL_APD_EN_BIT);
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_ADC_RSSI_ANA_CTRL,
+				 EN7572_RSSI_AMP_EN_BIT |
+				 EN7572_RSSI_GAIN_MASK,
+				 EN7572_RSSI_AMP_EN_BIT |
+				 FIELD_PREP(EN7572_RSSI_GAIN_MASK, 1U));
+	if (ret)
+		return ret;
+
+	ret = en7572_update_bits(en, EN7572_RSSI_ANA_CTRL,
+				 EN7572_RSSI_DARK_BYPASS_BIT, 0);
+	if (ret)
+		return ret;
+
+	/* Allow APD rail and 128-sample ADC accumulators to settle at dac=0x00. */
+	msleep(30);
+
+	if (en->bob_a2_valid) {
+		u8 raw_off = en7572_bob_u8(en, EN7572_BOB_A2_BASE,
+					   EN7572_BOB_TEMP_OFFSET);
+
+		if (raw_off != 0xff)
+			temp_off = (s8)raw_off;
+	}
+	if (!en7572_sample_die_temp_q8_locked(en, &die_temp_q8))
+		bosa_temp_c = (die_temp_q8 / 256) - temp_off;
+
+	/*
+	 * After manual temperature ADC sampling returns the sigma-delta engine
+	 * to round-robin mode, let a full 128-sample cycle flush 0x03a8 at
+	 * dac=0x00 before establishing the Vbr baseline.
+	 */
+	msleep(45);
+
+	if (en7572_compute_apd_dac(en, bosa_temp_c, &bob_dac)) {
+		u8 target_dac;
+
+		if (apd_dac_override < 0)
+			en7572_calibrate_apd_vbr_locked(en, bosa_temp_c,
+							bob_dac);
+		en7572_compute_apd_dac(en, bosa_temp_c, &target_dac);
+		ret = en7572_set_apd_dac_locked(en, target_dac, false);
 		if (ret)
 			return ret;
 		en->apd_enabled = true;
+		msleep(35);
 	}
+
+	ret = en7572_enable_ocp_locked(en);
+	if (ret)
+		return ret;
+
+	msleep(15);
 
 	return 0;
 }
@@ -991,19 +1874,24 @@ static int en7572_refresh_loop_and_telemetry_locked(struct en7572 *en)
 			temp_off = (s8)raw_off;
 	}
 
-	if (temp_sum != 0 && temp_sum != U32_MAX) {
+	if (!en7572_sample_die_temp_q8_locked(en, &temp_q8)) {
+		/* Calibrated die temperature from dedicated manual ADC channel. */
+	} else if (temp_sum != 0 && temp_sum != U32_MAX) {
 		u32 scaled = temp_sum >> min(adc_temp_shift, 24U);
-		s64 q8 = (s64)scaled - adc_temp_offset_q8 + ((s64)temp_off * 256);
+		s64 q8 = (s64)scaled - adc_temp_offset_q8;
 
 		temp_q8 = (s16)clamp_t(s64, q8, -40 * 256, 125 * 256);
 	} else {
-		s64 base_c = clamp_t(s64, (s64)adc_temp_base_c + temp_off,
-				     -40, 125);
+		s64 base_c = clamp_t(s64, (s64)adc_temp_base_c, -40, 125);
 
 		temp_q8 = (s16)(base_c * 256);
 	}
-	temp_c = temp_q8 / 256;
 	en->diag.temp_q8 = temp_q8;
+	/* BOSA temperature = Die temperature - BOSA_TEMP_OFFSET (BOB A2[0xac]). */
+	en->diag.bosa_temp_q8 = (s16)clamp_t(s64,
+					     (s64)temp_q8 - ((s64)temp_off * 256),
+					     -40 * 256, 125 * 256);
+	temp_c = en->diag.bosa_temp_q8 / 256;
 
 	/* CSR_VOLT_SUM >> 7 is a 16-bit 0..4.096 V code (62.5 uV/LSB -> *5/8 for 100 uV). */
 	if (volt_sum != 0 && volt_sum != U32_MAX) {
@@ -1031,11 +1919,7 @@ static int en7572_refresh_loop_and_telemetry_locked(struct en7572 *en)
 	if (en->apd_enabled &&
 	    en7572_compute_apd_dac(en, temp_c, &apd_dac) &&
 	    apd_dac != en->diag.apd_dac) {
-		if (!en7572_update_bits(en, EN7572_APD_CTRL,
-					EN7572_APD_DAC_MASK | EN7572_APD_EN_BIT,
-					FIELD_PREP(EN7572_APD_DAC_MASK, apd_dac) |
-					EN7572_APD_EN_BIT))
-			en->diag.apd_dac = apd_dac;
+		en7572_set_apd_dac_locked(en, apd_dac, true);
 	}
 
 	/* Optional APC / ERC thermal LUT delta & high-temperature protection. */
@@ -1134,21 +2018,21 @@ static void en7572_ready_work(struct work_struct *work)
 
 	/*
 	 * 0x0488 (SYSTEM_STATUS_REG) is read-only 0 when MD32 is off; check
-	 * real pure-host hardware gating and fault CSRs instead.
+	 * pure-host TX gating and DCL/loop enable CSRs directly. (0x03e4 bit 8
+	 * reflects RX APD OCP latch status and does not gate laser TX.)
 	 */
 	if (en7572_read_u32(en->runtime, EN7572_MD32_ENABLE, &md32) ||
 	    en7572_read_u32(en->runtime, EN7572_LOOP_CTRL, &loop_ctrl) ||
-	    en7572_read_u32(en->runtime, EN7572_TX_DISABLE_STATUS_REG, &tx_dis) ||
-	    en7572_read_u32(en->runtime, EN7572_OCP_STATUS_REG, &ocp)) {
+	    en7572_read_u32(en->runtime, EN7572_TX_DISABLE_STATUS_REG, &tx_dis)) {
 		schedule_delayed_work(&en->ready_work,
 				      msecs_to_jiffies(EN7572_READY_POLL_MS));
 		goto out_unlock;
 	}
+	(void)ocp;
 
 	ready = !(md32 & EN7572_MD32_EN_BIT) &&
 		!!(loop_ctrl & EN7572_LOOP_EN_BIT) &&
-		!(tx_dis & EN7572_TX_DIS_PIN_BIT) &&
-		!(ocp & EN7572_OCP_DETECTED_BIT);
+		!(tx_dis & (EN7572_TX_DIS_PIN_BIT | EN7572_TX_DIS_SOFT_BIT));
 	if (ready) {
 		unsigned int confirm = READ_ONCE(en->tx_ready_confirm);
 
@@ -1187,7 +2071,8 @@ static int en7572_program_safety_limits_locked(struct en7572 *en,
 						 u16 *iav_limit_out,
 						 u16 *imod_limit_out)
 {
-	u8 iav_max, imod_max;
+	u8 iav_max, imod_max, iav_safe, rogue_sel, rogue_txf;
+	u32 rogue_cnt;
 	int ret;
 
 	*iav_limit_out = 0x1fffU;
@@ -1195,6 +2080,17 @@ static int en7572_program_safety_limits_locked(struct en7572 *en,
 
 	if (!en->bob_a2_valid)
 		return 0;
+
+	iav_safe = en7572_bob_u8(en, EN7572_BOB_A2_BASE,
+				 EN7572_BOB_IAV_SAFETY_LIMIT);
+	if (iav_safe != 0xff) {
+		ret = en7572_update_bits(en, EN7572_IAV_IMOD_SAFE_LMT,
+					 EN7572_IAV_SAFE_LMT_MASK,
+					 FIELD_PREP(EN7572_IAV_SAFE_LMT_MASK,
+						    iav_safe));
+		if (ret)
+			return ret;
+	}
 
 	iav_max = en7572_bob_u8(en, EN7572_BOB_A2_BASE,
 				EN7572_BOB_IAV_MAX_LIMIT);
@@ -1222,6 +2118,41 @@ static int en7572_program_safety_limits_locked(struct en7572 *en,
 		if (ret)
 			return ret;
 		*imod_limit_out = (u16)limit;
+	}
+
+	rogue_sel = en7572_bob_u8(en, EN7572_BOB_A2_BASE,
+				  EN7572_BOB_ROGUE_ONU_SEL);
+	if (rogue_sel != 0xff) {
+		ret = en7572_update_bits(en, EN7572_ROGUE_ONU_CTRL,
+					 EN7572_ROGUE_ONU_SEL_MASK,
+					 FIELD_PREP(EN7572_ROGUE_ONU_SEL_MASK,
+						    rogue_sel & 0x3U));
+		if (ret)
+			return ret;
+	}
+
+	rogue_cnt = get_unaligned_le32(en->bob + EN7572_BOB_A2_BASE +
+				       EN7572_BOB_ROGUE_ONU_CNT);
+	if (rogue_cnt != 0 && rogue_cnt != U32_MAX) {
+		ret = en7572_write_u32(en->runtime, EN7572_ROGUE_ONU_CNT_0,
+				       rogue_cnt);
+		if (ret)
+			return ret;
+		ret = en7572_write_u32(en->runtime, EN7572_ROGUE_ONU_CNT_1,
+				       rogue_cnt);
+		if (ret)
+			return ret;
+	}
+
+	rogue_txf = en7572_bob_u8(en, EN7572_BOB_A2_BASE,
+				  EN7572_BOB_ROGUE_TXF_SEL);
+	if (rogue_txf != 0xff) {
+		ret = en7572_update_bits(en, EN7572_TX_FAULT_DIS_SEL,
+					 EN7572_ROGUE_TXF_SEL_MASK,
+					 FIELD_PREP(EN7572_ROGUE_TXF_SEL_MASK,
+						    rogue_txf & 0x3U));
+		if (ret)
+			return ret;
 	}
 
 	return 0;
@@ -1485,15 +2416,39 @@ static int en7572_prepare(struct airoha_pon_frontend *frontend,
 			goto out_fail;
 	}
 
-	/* Select DCL or Open-Loop and pulse rg_loop_en 0 -> 1 to latch. */
+	/* Ensure TX burst-driver enable bit 6 is set while keeping BEN off. */
+	ret = en7572_update_bits(en, EN7572_BEN_CTRL, EN7572_TX_MODE_BIT6,
+				 EN7572_TX_MODE_BIT6);
+	if (ret)
+		goto out_fail;
+
+	/* Select DCL or Open-Loop, ensure DCL timing/sub-enables, pulse rg_loop_en 0 -> 1. */
+	ret = en7572_write_u32(en->runtime, EN7572_DCL_TIMING_CFG,
+			       EN7572_DCL_TIMING_DEFAULT);
+	if (ret)
+		goto out_fail;
+
+	ret = en7572_update_bits(en, EN7572_DCL_SAFETY_IAV,
+				 EN7572_DCL_SUB_EN_MASK,
+				 EN7572_DCL_SUB_EN_MASK);
+	if (ret)
+		goto out_fail;
+
 	ret = en7572_update_bits(en, EN7572_LOOP_CTRL,
-				 EN7572_LOOP_SEL_MASK | EN7572_LOOP_EN_BIT,
+				 EN7572_LOOP_SEL_MASK | EN7572_LOOP_DCL_INIT_BIT |
+				 EN7572_LOOP_EN_BIT,
 				 FIELD_PREP(EN7572_LOOP_SEL_MASK, loop_sel));
 	if (ret)
 		goto out_fail;
 
 	ret = en7572_update_bits(en, EN7572_LOOP_CTRL,
 				 EN7572_LOOP_EN_BIT, EN7572_LOOP_EN_BIT);
+	if (ret)
+		goto out_fail;
+
+	ret = en7572_update_bits(en, EN7572_OCP_STATUS_REG,
+				 EN7572_OCP_MON_EN_BIT,
+				 EN7572_OCP_MON_EN_BIT);
 	if (ret)
 		goto out_fail;
 
@@ -1534,8 +2489,8 @@ en7572_get_signal_status(struct airoha_pon_frontend *frontend,
 	int ret;
 
 	/*
-	 * 0x0424 bit 24 is read-only 0 on a dark port (active-low LOS / active-high
-	 * SD); live 1577 nm fibre validation is still required to confirm polarity.
+	 * 0x0424 bit 24 is ACTIVE-HIGH LOS (0 = signal detected, 1 = LOS)
+	 * once the RX LA and LOS comparator are initialized.
 	 */
 	mutex_lock(&en->lock);
 	ret = en7572_read_u32(en->runtime, EN7572_RX_LOS_COMP_REG, &comp_raw);
@@ -1544,7 +2499,7 @@ en7572_get_signal_status(struct airoha_pon_frontend *frontend,
 		return ret;
 
 	status->los_raw = comp_raw;
-	status->signal_present = !!(comp_raw & EN7572_RX_SD_ACTIVE_BIT);
+	status->signal_present = !(comp_raw & EN7572_RX_LOS_ACTIVE_BIT);
 	status->signal_valid = true;
 	return 0;
 }
@@ -1732,24 +2687,36 @@ static ssize_t csr_dump_show(struct device *dev, struct device_attribute *attr,
 {
 	(void)attr;
 	static const u16 regs[] = {
-		EN7572_BEN_CTRL, EN7572_TX_DRV_CTRL, EN7572_APC_ANA_VMON_SEL,
-		EN7572_IMPD_SINK, EN7572_RESERVE_TIA, EN7572_REP_PH_CAP_SEL,
-		EN7572_TX_SD_CTRL, EN7572_APD_CTRL, EN7572_OCP_CTRL,
+		EN7572_BEN_CTRL, EN7572_TX_DRV_CTRL, EN7572_TX_LOAD_CTRL,
+		EN7572_LA_CTRL_0, EN7572_LA_DRV_CTRL, EN7572_LA_IMP_SWEEP,
+		EN7572_LA_BW_CTRL, EN7572_APC_ANA_VMON_SEL, EN7572_IMPD_SINK,
+		EN7572_ERC_MDAC_REV, EN7572_RESERVE_TIA, EN7572_TX_BIAS_CTRL,
+		EN7572_REP_PH_CAP_SEL, EN7572_BG_ANA_CTRL,
+		EN7572_RSSI_ANA_CTRL, EN7572_TX_SD_CTRL,
+		EN7572_ADC_RSSI_ANA_CTRL, EN7572_APD_CTRL, EN7572_OCP_CTRL,
+		EN7572_APD_BOOST_CTRL, EN7572_ANA_BIAS_CTRL_0,
+		EN7572_ANA_BIAS_CTRL_1,
 		EN7572_RESET_CTRL, EN7572_LOOP_CTRL, EN7572_DCL_CTRL_2,
 		EN7572_DCL_SAFETY_IAV, EN7572_ERC_LOOP_CNT,
-		EN7572_DCL_SAFETY_IMOD, EN7572_APC_LOOP_CNT,
+		EN7572_DCL_TIMING_CFG, EN7572_DCL_SAFETY_IMOD,
+		EN7572_APC_LOOP_CNT,
 		EN7572_RX_DIG_STATUS_REG,
 		EN7572_ADC_CTRL, EN7572_ADC_STATUS, EN7572_ADC_CYCLE_CNT,
 		EN7572_ADC_SAMPLE_CFG, EN7572_ADC_CH_CFG,
 		EN7572_CSR_VOLT_SUM, EN7572_CSR_TEMP_SUM, EN7572_CSR_MPD_SUM,
 		EN7572_CSR_RSSI_SUM, EN7572_CSR_CH4_SUM,
 		EN7572_CSR_ADC_LIVE_0, EN7572_CSR_ADC_LIVE_1,
-		EN7572_CSR_ADC_LIVE_2,
-		EN7572_CSR_IAV, EN7572_CSR_IBIAS_IMOD,
+		EN7572_CSR_ADC_LIVE_2, EN7572_CSR_IAV, EN7572_CSR_IBIAS_IMOD,
+		EN7572_IAV_IMOD_SAFE_LMT, EN7572_TX_FAULT_DIS_SEL,
 		EN7572_TX_DISABLE_STATUS_REG, EN7572_OCP_STATUS_REG,
+		EN7572_ROGUE_ONU_CTRL, EN7572_ROGUE_ONU_CNT_0,
+		EN7572_ROGUE_ONU_CNT_1,
 		EN7572_CLK_MON_STATUS_REG,
-		EN7572_RX_LOS_COMP_REG, EN7572_LOS_CTRL_1,
-		EN7572_RX_COMP_STATUS_REG,
+		EN7572_LA_CAL_RESULT,
+		EN7572_RX_LOS_COMP_REG, EN7572_LOS_DEBOUNCE_REG,
+		EN7572_LOS_CTRL_1, EN7572_LOS_CTRL_2,
+		EN7572_RX_COMP_STATUS_REG, EN7572_LOS_CTRL_3,
+		EN7572_PWR_GATE_0, EN7572_PWR_GATE_1, EN7572_PWR_CTRL_2,
 		EN7572_SYSTEM_STATUS_REG, EN7572_MD32_ENABLE,
 	};
 	struct i2c_client *client = to_i2c_client(dev);
@@ -1760,11 +2727,17 @@ static ssize_t csr_dump_show(struct device *dev, struct device_attribute *attr,
 
 	mutex_lock(&en->lock);
 	len += sysfs_emit_at(buf, len,
-			     "chip=0x%04x rev=0x%04x md32=disabled mode=%s dcl=%u gate=%u apd_dac=0x%02x ocp=%u\n",
+			     "chip=0x%04x rev=0x%04x md32=disabled mode=%s dcl=%u gate=%u apd_dac=0x%02x vbr=0x%02x(%u) die=%dC bosa=%dC la_imp=%u/%u rx_01uw=%u ocp=%u efuse=%u\n",
 			     en->chip_id, en->chip_rev,
 			     en->prepared ? en7572_mode_name(en->prepared_mode) : "idle",
 			     en->diag.dcl_active, en->tx_gate_enabled,
-			     en->diag.apd_dac, en->diag.ocp_tripped);
+			     en->diag.apd_dac, en->apd_vbr_dac,
+			     en->apd_vbr_valid ? 1U : 0U,
+			     en->diag.temp_q8 / 256,
+			     en->diag.bosa_temp_q8 / 256,
+			     en->diag.la_in_imp, en->diag.la_drv_imp,
+			     en->diag.rx_power_01uw, en->diag.ocp_tripped,
+			     en->efuse_valid ? 1U : 0U);
 	for (i = 0; i < ARRAY_SIZE(regs); i++) {
 		u32 val = 0;
 		int ret = en7572_read_u32(en->runtime, regs[i], &val);
@@ -1972,9 +2945,12 @@ static int en7572_probe(struct i2c_client *client)
 			      msecs_to_jiffies(EN7572_CTRL_POLL_MS));
 
 	dev_info(dev,
-		 "EN7572 pure-host driver ready (MD32=off, zero firmware): chip=0x%04x rev=0x%04x los=%u modes=0x%02x%s\n",
+		 "EN7572 pure-host driver ready (MD32=off, zero firmware): chip=0x%04x rev=0x%04x los=%u la_imp=%u/%u rx=%u.%u uW modes=0x%02x%s\n",
 		 en->chip_id, en->chip_rev,
-		 !(los_comp & EN7572_RX_SD_ACTIVE_BIT), supported_modes,
+		 !!(los_comp & EN7572_RX_LOS_ACTIVE_BIT),
+		 en->diag.la_in_imp, en->diag.la_drv_imp,
+		 en->diag.rx_power_01uw / 10U, en->diag.rx_power_01uw % 10U,
+		 supported_modes,
 		 en->tx_disable ? ", board TX_DISABLE asserted" : "");
 
 	return 0;
